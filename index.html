@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mini App</title>
+  <meta name="theme-color" content="#0b5fff">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Mini App</h1>
+  </header>
+  <main>
+    <section class="tabs">
+      <button class="tab active" data-tab="notes">Note</button>
+      <button class="tab" data-tab="todos">Attività</button>
+      <button class="tab" data-tab="feed">Biberon</button>
+    </section>
+
+    <section id="notes" class="panel active">
+      <h2>Note veloci</h2>
+      <textarea id="noteInput" placeholder="Scrivi una nota..."></textarea>
+      <button id="addNote">Aggiungi</button>
+      <ul id="notesList"></ul>
+    </section>
+
+    <section id="todos" class="panel">
+      <h2>Attività</h2>
+      <div class="row">
+        <input id="todoInput" placeholder="Nuova attività...">
+        <button id="addTodo">+ Aggiungi</button>
+      </div>
+      <ul id="todoList"></ul>
+    </section>
+
+    <section id="feed" class="panel">
+      <h2>Registro biberon</h2>
+      <div class="row">
+        <input id="feedAmount" type="number" min="10" step="10" placeholder="ml">
+        <input id="feedTime" type="datetime-local">
+        <button id="addFeed">Registra</button>
+      </div>
+      <ul id="feedList"></ul>
+    </section>
+  </main>
+  <footer>
+    <small>Offline pronto · Installabile · Dati salvati sul dispositivo</small>
+  </footer>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./service-worker.js');
+      });
+    }
+  </script>
+</body>
+</html>
